@@ -2510,6 +2510,8 @@ const CONFIG = {
     "basic": "베이직",
     "premium": "프리미엄",
     "basicDetail": "입 9점 · 기본 움직임 중심",
+    "basicStructure": "디포머 연결은 최대 3단계",
+    "premiumStructure": "최소 3단계 디포머 연결 · 부드러운 움직임을 위한 세부 조정",
     "premiumDetail": "입 12점~ · 연동 페이셜·속눈썹 물리 포함",
     "title": "어떤 리깅이 맞을까요?",
     "compare": "핵심 차이와 기본 가격을 먼저 확인해 주세요."
@@ -2522,6 +2524,8 @@ const CONFIG = {
     "basic": "Basic",
     "premium": "Premium",
     "basicDetail": "9-point mouth · Essential movement",
+    "basicStructure": "Up to 3 linked deformer levels",
+    "premiumStructure": "3+ linked deformer levels, fine-tuned for smoother motion",
     "premiumDetail": "12+ point mouth · Linked facial rigging and eyelash physics",
     "title": "Which rigging suits your model?",
     "compare": "Compare the key differences and base prices."
@@ -2534,6 +2538,8 @@ const CONFIG = {
     "basic": "ベーシック",
     "premium": "プレミアム",
     "basicDetail": "口9点 · 基本的な動き",
+    "basicStructure": "ディフォーマ接続は最大3段階",
+    "premiumStructure": "3段階以上のディフォーマ接続と滑らかな動きのための細かな調整",
     "premiumDetail": "口12点〜 · 連動フェイシャル・まつ毛物理を含む",
     "title": "どのリギングが合うでしょうか？",
     "compare": "主な違いと基本料金をご確認ください。"
@@ -2541,7 +2547,7 @@ const CONFIG = {
 };
   const comparison = document.createElement('div');
   comparison.className = 'rig-comparison';
-  comparison.innerHTML = '<div class="rig-comparison-intro"><h3></h3><p></p></div><div class="rig-comparison-grid"><div data-plan="basic"><strong></strong><p class="rig-comparison-detail"></p><p class="rig-comparison-price"></p></div><div data-plan="premium"><strong></strong><p class="rig-comparison-detail"></p><p class="rig-comparison-price"></p></div></div>';
+  comparison.innerHTML = '<div class="rig-comparison-intro"><h3></h3><p></p></div><div class="rig-comparison-grid"><div data-plan="basic"><strong></strong><p class="rig-comparison-detail"></p><p class="rig-comparison-structure rig-comparison-detail"></p><p class="rig-comparison-price"></p></div><div data-plan="premium"><strong></strong><p class="rig-comparison-detail"></p><p class="rig-comparison-structure rig-comparison-detail"></p><p class="rig-comparison-price"></p></div></div>';
   document.querySelector('#card-base-rig .base-rig-body-inner').prepend(comparison);
   function updateFlowCopy() {
     const lang = getLang();
@@ -2557,6 +2563,7 @@ const CONFIG = {
       const card = comparison.querySelector('[data-plan="' + plan + '"]');
       card.querySelector('strong').textContent = F[plan];
       card.querySelector('.rig-comparison-detail').textContent = F[plan + 'Detail'];
+      card.querySelector('.rig-comparison-structure').textContent = F[plan + 'Structure'];
       card.querySelector('.rig-comparison-price').textContent = ids.map((id, index) => (index ? F.full : F.half) + ' ' + new Intl.NumberFormat(lang === 'ko' ? 'ko-KR' : 'ja-JP', {style:'currency',currency:'KRW',maximumFractionDigits:0}).format(CONFIG.baseRigs.find(item => item.id === id).price)).join(' · ');
     }
   }
