@@ -208,12 +208,12 @@ body {
 /* 접힐 때 헤더에 "자동 선택됨" 안내 */
 .base-rig-auto-label {
   font-size: 11.5px; font-weight: 600; color: var(--danger);
-  opacity: 0; transform: translateX(6px);
+  visibility: hidden; opacity: 0; transform: translateX(6px);
   transition: opacity .25s ease .1s, transform .25s ease .1s;
   white-space: nowrap;
 }
 .base-rig-auto-label.visible {
-  opacity: 1; transform: translateX(0);
+  visibility: visible; opacity: 1; transform: translateX(0);
 }
 
 /* ── 이벤트 카드 반짝 shimmer 효과 ── */
@@ -772,19 +772,19 @@ body { min-height: 100vh; }
     <div class="form-card-body">
       <div class="row-2">
         <div class="field">
-          <label class="field-label" id="lbl-nickname">닉네임 / 활동명</label>
+          <label class="field-label" id="lbl-nickname" for="f-nickname">닉네임 / 활동명</label>
           <input type="text" class="field-input" id="f-nickname" placeholder="활동 닉네임">
         </div>
         <div class="field">
-          <label class="field-label" id="lbl-illust">일러스트 작가님 닉네임</label>
+          <label class="field-label" id="lbl-illust" for="f-illust">일러스트 작가님 닉네임</label>
           <p class="field-hint" id="hint-illust">영어 닉네임이 있다면 같이 작성해 주세요.</p>
-          <input type="text" class="field-input" id="f-illust" placeholder="일러스트 작가님 닉네임">
+          <input type="text" class="field-input" id="f-illust" aria-describedby="hint-illust" placeholder="일러스트 작가님 닉네임">
         </div>
       </div>
       <div class="row-2">
         <div class="field">
           <label class="field-label" id="lbl-platform">방송 플랫폼</label>
-          <div class="chip-group" id="chips-platform">
+          <div class="chip-group" id="chips-platform" role="group" aria-labelledby="lbl-platform">
             <button class="chip" data-value="트위치" type="button">트위치</button>
             <button class="chip" data-value="유튜브" type="button">유튜브</button>
             <button class="chip" data-value="아프리카" type="button">아프리카</button>
@@ -793,8 +793,8 @@ body { min-height: 100vh; }
           </div>
         </div>
         <div class="field">
-          <label class="field-label" id="lbl-debut">데뷔 날짜 / 모델 사용 일정</label>
-          <input type="text" class="field-input" id="f-debut" placeholder="예: 2025년 6월 or 미정">
+          <label class="field-label" id="lbl-debut" for="f-debut">데뷔 날짜 / 모델 사용 일정</label>
+          <input type="text" class="field-input" id="f-debut" placeholder="예: 12월 중 / 미정">
         </div>
       </div>
     </div>
@@ -869,13 +869,13 @@ body { min-height: 100vh; }
     </div>
     <div class="form-card-body">
       <div class="field">
-        <label class="field-label" id="lbl-collab">협업 작가님 선택</label>
+        <label class="field-label" id="lbl-collab" for="f-collab">협업 작가님 선택</label>
         <select class="field-select" id="f-collab"></select>
       </div>
       <!-- 일러스트 예약 여부 — 작가 선택 시 표시 -->
       <div class="collab-reservation" id="collabReservation" style="display:none">
         <span class="collab-reservation-label" id="collab-rsv-label">일러스트 예약 상태</span>
-        <div class="chip-group" id="chips-collab-status">
+        <div class="chip-group" id="chips-collab-status" role="group" aria-labelledby="collab-rsv-label">
           <button class="chip" data-value="예약 완료" id="chip-rsv-done" type="button">✅ 예약 완료</button>
           <button class="chip" data-value="예약 진행 중" id="chip-rsv-ing" type="button">🕐 예약 진행 중</button>
           <button class="chip" data-value="예약 예정" id="chip-rsv-plan" type="button">📅 예약 예정</button>
@@ -908,7 +908,7 @@ body { min-height: 100vh; }
       <span class="form-card-badge opt" id="badge-opt-08">선택</span>
     </div>
     <div class="form-card-body">
-      <div class="chip-group" id="chips-cam">
+      <div class="chip-group" id="chips-cam" role="group" aria-labelledby="card-t-08">
         <button class="chip" data-value="웹캠" type="button">웹캠</button>
         <button class="chip" data-value="아이폰 (Face ID)" type="button">아이폰 (Face ID)</button>
         <button class="chip" data-value="VBridger" type="button">VBridger</button>
@@ -927,8 +927,8 @@ body { min-height: 100vh; }
       <div class="row-2">
         <div class="field" style="margin-bottom:0">
           <label class="field-label" id="lbl-broadcast">리깅 방송 공개 여부</label>
-          <p class="field-hint" id="hint-broadcast">리깅 작업 과정을 방송으로 송출하실 경우 선택해 주세요</p>
-          <div class="chip-group" id="chips-broadcast">
+          <p class="field-hint" id="hint-broadcast">작가의 리깅 작업 방송에서 모델 공개를 허용하는지 선택해 주세요.</p>
+          <div class="chip-group" id="chips-broadcast" role="group" aria-labelledby="lbl-broadcast" aria-describedby="hint-broadcast">
             <button class="chip" data-value="방송 공개" id="chip-pub" type="button">공개</button>
             <button class="chip" data-value="방송 비공개" id="chip-priv" type="button">비공개</button>
           </div>
@@ -957,7 +957,7 @@ body { min-height: 100vh; }
       <span class="form-card-badge opt" id="badge-opt-10">선택</span>
     </div>
     <div class="form-card-body">
-      <textarea class="field-textarea" id="f-memo" rows="6"
+      <textarea class="field-textarea" id="f-memo" aria-labelledby="card-t-10" rows="6"
         placeholder="특이사항, 원하는 움직임, 참고사항 등을 자유롭게 적어주세요.&#10;&#10;예) 눈 애니메이션으로 작업이 가능한가요?&#10;빛나는 눈 주변 이펙트가 깜빡일 때 움직이게 해주세요!&#10;SNS 비공개 2개월 요청합니다"></textarea>
     </div>
   </div>
@@ -976,7 +976,7 @@ body { min-height: 100vh; }
 
   <!-- 미리보기 -->
   <div class="preview-card" id="previewCard">
-    <button class="preview-toggle" id="previewToggle" type="button">
+    <button class="preview-toggle" id="previewToggle" type="button" aria-expanded="false" aria-controls="previewBodyWrap">
       <span style="font-size:14px">📋</span>
       <span class="preview-head-title" id="preview-title">작성된 양식 미리보기</span>
       <span class="preview-toggle-hint" id="previewHint">펼쳐보기</span>
@@ -984,12 +984,14 @@ body { min-height: 100vh; }
         <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </span>
     </button>
-    <div class="preview-body-wrap" id="previewBodyWrap">
+    <div class="preview-body-wrap" id="previewBodyWrap" inert>
       <div class="preview-body-inner">
-        <pre class="preview-text" id="previewText"></pre>
+        <pre class="preview-text" id="previewText" tabindex="0" aria-labelledby="preview-title"></pre>
       </div>
     </div>
   </div>
+
+  <p id="copyStatus" role="status" hidden style="margin:12px 0;color:var(--danger);font-size:13px;line-height:1.7"></p>
 
   <!-- CTA -->
   <div class="cta-area">
@@ -1087,11 +1089,15 @@ const CONFIG = {
 
   /* ── accordion 헬퍼 ── */
   function collapseBaseRig() {
+    document.getElementById('baseRigBodyWrap').inert = true;
+    document.getElementById('baseRigBodyWrap').setAttribute('aria-hidden', 'true');
     document.getElementById('baseRigBodyWrap').classList.add('collapsed');
     document.getElementById('baseRigChevron').classList.add('rotated');
     document.getElementById('baseRigAutoLabel').classList.add('visible');
   }
   function expandBaseRig() {
+    document.getElementById('baseRigBodyWrap').inert = false;
+    document.getElementById('baseRigBodyWrap').removeAttribute('aria-hidden');
     document.getElementById('baseRigBodyWrap').classList.remove('collapsed');
     document.getElementById('baseRigChevron').classList.remove('rotated');
     document.getElementById('baseRigAutoLabel').classList.remove('visible');
@@ -1152,7 +1158,7 @@ const CONFIG = {
       : `<div class="rig-price">${cfg.priceText || fmt(cfg.price)}</div>`;
 
     wrap.innerHTML = `
-      <input type="radio" name="rig-single" id="${cfg.id}">
+      <input type="radio" name="${cfg.group || 'rig-single'}" id="${cfg.id}">
       <label class="rig-label" for="${cfg.id}">
         <span class="rig-dot"></span>
         <span class="rig-name">${cfg.name}${cfg.sub ? `<span class="rig-sub">${cfg.sub}</span>` : ''}</span>
@@ -1186,7 +1192,7 @@ const CONFIG = {
     wrap.className = 'rig-option rig-option--stepper';
     wrap.dataset.id = cfg.id;
     wrap.innerHTML = `
-      <label class="rig-label rig-label--stepper" style="pointer-events:auto">
+      <div class="rig-label rig-label--stepper" style="pointer-events:auto">
         <span class="rig-name">${cfg.name}</span>
         <div class="rig-price" style="font-size:12px;color:var(--text-light);font-weight:500">${cfg.priceText}</div>
         <div class="stepper" data-opt="${cfg.id}">
@@ -1194,7 +1200,7 @@ const CONFIG = {
           <span class="stepper-val" id="sv-${cfg.id}">0</span>
           <button type="button" class="stepper-btn stepper-plus" data-opt="${cfg.id}">+</button>
         </div>
-      </label>`;
+      </div>`;
     return wrap;
   }
 
@@ -1348,8 +1354,11 @@ const CONFIG = {
       document.getElementById('collabReservation').style.display = 'block';
       // 이벤트 혜택 해제
       if (state.eventId) {
-        clearAllRadio();
-        updateAll();
+        state.eventId = null;
+        document.querySelectorAll('#rig-event input').forEach(input => input.checked = false);
+        const baseInput = document.getElementById(state.baseRigId);
+        if (baseInput) baseInput.checked = true;
+        expandBaseRig();
       }
     } else {
       hideCollabReservation();
@@ -1384,7 +1393,7 @@ const CONFIG = {
   const rvGrid = document.getElementById('rig-review');
   CONFIG.reviewOptions.forEach(rv => {
     const row = makeRadioRow({
-      id: rv.id, name: rv.name,
+      id: rv.id, name: rv.name, group: 'review',
       price: rv.price, priceText: rv.priceText
         || (rv.price < 0 ? `${Math.abs(rv.price / 10000)}만원 할인` : rv.price === 0 ? '무료' : fmt(rv.price))
     });
@@ -1456,7 +1465,7 @@ const CONFIG = {
         items.push({ label: name + ' (이벤트)', price: baseRig.price, type: 'base' });
         total += baseRig.price;
         if (evDisc.bonusText) {
-          items.push({ label: evDisc.bonusText, price: 0, priceText: '상담 확인', type: 'discount' });
+          items.push({ label: evDisc.bonusText, price: 0, priceText: '적용 시 포함', type: 'benefit' });
         }
       } else {
         items.push({ label: name, price: baseRig.price, type: 'base' });
@@ -1483,7 +1492,7 @@ const CONFIG = {
     });
 
     // 협업 할인
-    if (state.collabVal && !state.eventId) {
+    if (state.collabVal && !state.eventId && state.collabStatus === '예약 완료' && /^(basic|prem)-/.test(baseRig?.id || '')) {
       const artist = CONFIG.collabArtists.find(a => a.value === state.collabVal);
       if (artist && artist.discount > 0) {
         items.push({ label: `${artist.label} 협업 할인`, price: -artist.discount, type: 'discount' });
@@ -1586,7 +1595,7 @@ const CONFIG = {
     t += `\n── 기타 정보 ──\n`;
     t += `사용할 캠 : ${cam || '(미선택)'}\n`;
     t += `리깅 방송 공개 여부 : ${broadcast || '(미선택)'}\n`;
-    t += `SNS·포트폴리오 공개 : 공개 (항상)\n`;
+    t += `SNS·포트폴리오 공개 : 기본 공개 (비공개 요청은 추가 요청 사항 참조)\n`;
     t += `\n── 예상 견적 ──\n`;
     items.forEach(item => {
       const ps = item.price > 0 ? `+${fmt(item.price)}`
@@ -1615,10 +1624,35 @@ const CONFIG = {
     const card  = document.getElementById('previewCard');
     const hint  = document.getElementById('previewHint');
     card.classList.toggle('open', previewOpen);
+    document.getElementById('previewToggle').setAttribute('aria-expanded', String(previewOpen));
+    document.getElementById('previewBodyWrap').inert = !previewOpen;
     hint.textContent = previewOpen ? '접기' : '펼쳐보기';
   });
 
-  function updateAll() { updateEstimate(); updatePreview(); }
+  const collabStatusEl = document.createElement('p');
+  collabStatusEl.id = 'collabEligibility';
+  collabStatusEl.setAttribute('role', 'status');
+  Object.assign(collabStatusEl.style, { margin:'10px 0 0', fontSize:'12px', lineHeight:'1.7', color:'var(--primary-strong)' });
+  document.getElementById('collab-note').after(collabStatusEl);
+  function updateControls() {
+    const lang = document.querySelector('.lang-btn.active')?.dataset.lang || 'ko';
+    document.querySelectorAll('.lang-btn').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
+    const words = {
+      ko: { choose:'기본 리깅을 선택하면 협업 할인 적용 여부를 확인할 수 있습니다.', ld:'협업 할인은 LD 리깅에만 적용됩니다.', pending:'일러스트 예약 완료를 선택한 뒤 협업 할인이 견적에 반영됩니다.', applied:'일러스트 예약 완료 · LD 리깅 협업 할인 적용', minus:'수량 줄이기', plus:'수량 늘리기' },
+      en: { choose:'Choose a base rig to check collab discount eligibility.', ld:'The collab discount applies to LD rigging only.', pending:'The collab discount is added after you select illustration reservation complete.', applied:'Illustration reservation complete · LD collab discount applied', minus:'Decrease quantity', plus:'Increase quantity' },
+      ja: { choose:'基本リギングを選択するとコラボ割引の適用条件を確認できます。', ld:'コラボ割引はLDリギングのみ対象です。', pending:'イラストの予約完了を選択すると、コラボ割引が見積に反映されます。', applied:'イラスト予約完了 · LDコラボ割引適用', minus:'数量を減らす', plus:'数量を増やす' }
+    }[lang];
+    collabStatusEl.hidden = !state.collabVal;
+    collabStatusEl.textContent = !state.baseRigId ? words.choose : !/^(basic|prem)-/.test(state.baseRigId) ? words.ld : state.collabStatus !== '예약 완료' ? words.pending : words.applied;
+    document.querySelectorAll('.chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip.classList.contains('selected'))));
+    document.querySelectorAll('.rig-option--stepper').forEach(row => {
+      const name = row.querySelector('.rig-name').textContent;
+      row.querySelector('.stepper-minus').setAttribute('aria-label', name + ' · ' + words.minus);
+      row.querySelector('.stepper-plus').setAttribute('aria-label', name + ' · ' + words.plus);
+      row.querySelector('.stepper-minus').disabled = !state.addCounts[row.dataset.id];
+    });
+  }
+  function updateAll() { updateControls(); updateEstimate(); updatePreview(); }
   // Keep the layout in sync with the original pricing and form state.
   window.__dajoongFormRefresh = updateAll;
 
@@ -1630,6 +1664,8 @@ const CONFIG = {
     const btn   = document.getElementById('btnCopy');
     const label = document.getElementById('copyLabel');
     const icon  = document.getElementById('copyIcon');
+    const status = document.getElementById('copyStatus');
+    status.hidden = true;
     const done  = () => {
       btn.classList.add('copied');
       label.textContent = '복사 완료! ✓'; icon.textContent = '✓';
@@ -1639,16 +1675,30 @@ const CONFIG = {
         label.textContent = '양식 복사하기'; icon.textContent = '📋';
       }, 2400);
     };
+    const copyFallback = () => {
+      if (fallback(text)) { done(); return; }
+      const lang = document.querySelector('.lang-btn.active')?.dataset.lang || 'ko';
+      status.textContent = {
+        ko:'자동 복사를 완료하지 못했습니다. 양식 미리보기를 펼쳐 내용을 선택해 직접 복사해 주세요.',
+        en:'Automatic copying failed. Expand the form preview, select the text, and copy it manually.',
+        ja:'自動コピーができませんでした。フォームプレビューを開き、内容を選択して手動でコピーしてください。'
+      }[lang];
+      status.hidden = false;
+    };
     navigator.clipboard
-      ? navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done))
-      : fallback(text, done);
+      ? navigator.clipboard.writeText(text).then(done).catch(copyFallback)
+      : copyFallback();
   });
-  function fallback(text, cb) {
+  function fallback(text) {
+    const focused = document.activeElement;
     const ta = document.createElement('textarea');
     ta.value = text;
     Object.assign(ta.style, { position:'fixed', opacity:0, top:0, left:0 });
     document.body.appendChild(ta); ta.focus(); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta); cb();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    finally { ta.remove(); focused?.focus({preventScroll:true}); }
+    return copied;
   }
 
   /* ── confetti ── */
@@ -1742,6 +1792,9 @@ const CONFIG = {
     previewOpen = false;
     const pc = document.getElementById('previewCard');
     pc.classList.remove('visible', 'open');
+    document.getElementById('previewToggle').setAttribute('aria-expanded', 'false');
+    document.getElementById('previewBodyWrap').inert = true;
+    document.getElementById('copyStatus').hidden = true;
     const hint = document.getElementById('previewHint');
     if (hint) hint.textContent = '펼쳐보기';
     updateEstimate();
@@ -1826,16 +1879,16 @@ const CONFIG = {
       lbl_illust:'일러스트 작가님 닉네임', ph_illust:'일러스트 작가님 닉네임',
       hint_illust:'영어 닉네임이 있다면 같이 작성해 주세요.',
       lbl_platform:'방송 플랫폼', chip_other:'기타',
-      lbl_debut:'데뷔 날짜 / 모델 사용 일정', ph_debut:'예: 2025년 6월 or 미정',
+      lbl_debut:'데뷔 날짜 / 모델 사용 일정', ph_debut:'예: 12월 중 / 미정',
       event_banner_text:'10~11월 가을 이벤트',
       event_banner_note:'11월 30일까지 · 선착순 2명 브이브릿저(메롱X) 서비스 제공 · 협업 할인과 중복 불가',
       lbl_collab:'협업 작가님 선택',
       collab_rsv_label:'일러스트 예약 상태',
       chip_rsv_done:'✅ 예약 완료', chip_rsv_ing:'🕐 예약 진행 중', chip_rsv_plan:'📅 예약 예정',
-      collab_note:'※ 일러스트 예약이 완료된 경우에만 할인이 적용됩니다.',
+      collab_note:'※ 일러스트 예약이 완료된 경우에만 할인이 적용됩니다.<br>※ 이벤트 혜택과 중복 적용이 불가합니다.',
       chip_tbd:'미정',
       lbl_broadcast:'리깅 방송 공개 여부',
-      hint_broadcast:'리깅 작업 과정을 방송으로 송출하실 경우 선택해 주세요',
+      hint_broadcast:'작가의 리깅 작업 방송에서 모델 공개를 허용하는지 선택해 주세요.',
       chip_pub:'공개', chip_priv:'비공개',
       lbl_sns:'SNS · 포트폴리오 공개',
       sns_info:'📢 SNS 및 포트폴리오는 기본 공개됩니다<br><span style="font-size:11.5px;color:var(--text-light);">2개월까지 무료로 비공개가 가능합니다<br>이후에는 추가금이 발생될 수 있습니다<br>비공개를 원하시면 요청 사항에 내용 작성 부탁드립니다</span>',
@@ -1895,7 +1948,7 @@ const CONFIG = {
       lbl_illust:"Illustrator's Nickname", ph_illust:"Illustrator's nickname",
       hint_illust:'If they have an English nickname, please include it as well.',
       lbl_platform:'Streaming Platform', chip_other:'Other',
-      lbl_debut:'Debut Date / Schedule', ph_debut:'e.g. June 2025 or TBD',
+      lbl_debut:'Debut Date / Schedule', ph_debut:'e.g. December / TBD',
       event_banner_text:'October–November Autumn Event',
       event_banner_note:'Through November 30 · VBridger service for the first 2 clients (tongue tracking excluded; eligibility confirmed during consultation) · Cannot be combined with collab discount',
       lbl_collab:'Select Collab Artist',
@@ -1904,7 +1957,7 @@ const CONFIG = {
       collab_note:'※ Discount applies only when illustration booking is confirmed.<br>※ Cannot be combined with the event benefit.',
       chip_tbd:'TBD',
       lbl_broadcast:'Broadcast the Rigging Process?',
-      hint_broadcast:'Select if you plan to stream your rigging process live',
+      hint_broadcast:'Choose whether your model may appear in the artist’s rigging livestream.',
       chip_pub:'Public', chip_priv:'Private',
       lbl_sns:'SNS · Portfolio Visibility',
       sns_info:'📢 SNS and portfolio will be public by default<br><span style="font-size:11.5px;color:var(--text-light);">Private mode is free for up to 2 months<br>Additional fees may apply after that<br>If you want it private, please note it in Additional Requests</span>',
@@ -1964,7 +2017,7 @@ const CONFIG = {
       lbl_illust:'イラストレーターのニックネーム', ph_illust:'イラストレーターのニックネーム',
       hint_illust:'英語のニックネームがあれば一緒にご記入ください。',
       lbl_platform:'配信プラットフォーム', chip_other:'その他',
-      lbl_debut:'デビュー日 / モデル使用予定', ph_debut:'例: 2025年6月 or 未定',
+      lbl_debut:'デビュー日 / モデル使用予定', ph_debut:'例: 12月予定 / 未定',
       event_banner_text:'10〜11月 秋イベント',
       event_banner_note:'11月30日まで · 先着2名様にVBridgerサービス（舌出し除外・適用可否は相談時に確定）· コラボ割引との併用不可',
       lbl_collab:'コラボアーティストを選択',
@@ -1973,7 +2026,7 @@ const CONFIG = {
       collab_note:'※ イラストのご予約が完了した場合のみ割引が適用されます。<br>※ イベント特典との併用はできません。',
       chip_tbd:'未定',
       lbl_broadcast:'リギング作業の配信公開設定',
-      hint_broadcast:'リギング作業の様子を配信する場合はご選択ください',
+      hint_broadcast:'制作者のリギング作業配信で、モデルの公開を許可するか選択してください。',
       chip_pub:'公開', chip_priv:'非公開',
       lbl_sns:'SNS・ポートフォリオ公開',
       sns_info:'📢 SNSおよびポートフォリオはデフォルトで公開されます<br><span style="font-size:11.5px;color:var(--text-light);">2ヶ月まで無料で非公開にできます<br>以降は追加料金が発生する場合があります<br>非公開をご希望の場合は追加リクエスト欄にご記入ください</span>',
@@ -2079,6 +2132,7 @@ const CONFIG = {
 
   function applyLang(l) {
     lang = l;
+    document.documentElement.lang = l;
     const T = LANGS[l];
 
     // 버튼 active 상태
@@ -2328,7 +2382,7 @@ const CONFIG = {
         '사용할 캠과 공개 여부를 알려주세요.',
         '추가 요청 사항을 작성하고 선택한 내용을 확인한 뒤 양식을 복사해 주세요.'
       ],
-      summaryTitle: '신청 내용이 준비됐어요', summarySub: '핵심 내용만 한 번 더 확인하고 아래 버튼으로 복사해 주세요.',
+      summaryTitle: '신청 내용 확인', summarySub: '입력 내용을 확인하고 양식을 복사한 뒤 쪽지로 보내주세요.',
       summaryLabels: ['신청자', '리깅', '견적 항목', '예상 견적'], empty: '미입력', unselected: '미선택', itemUnit: '개',
       prev: '이전', next: '다음', finish: '요약 보기', status: (n, total) => `${n} / ${total} 단계`
     },
@@ -2343,7 +2397,7 @@ const CONFIG = {
         'Tell us about your camera setup and visibility preferences.',
         'Add any final requests, review your choices, then copy the completed form.'
       ],
-      summaryTitle: 'Your request is ready', summarySub: 'Check the key details, then copy the completed form below.',
+      summaryTitle: 'Review your request', summarySub: 'Check your entries, copy the form, then send it in a message.',
       summaryLabels: ['Applicant', 'Rigging', 'Estimate items', 'Estimate'], empty: 'Not entered', unselected: 'Not selected', itemUnit: '',
       prev: 'Previous', next: 'Next', finish: 'View summary', status: (n, total) => `Step ${n} of ${total}`
     },
@@ -2358,7 +2412,7 @@ const CONFIG = {
         '使用するカメラと公開範囲を入力してください。',
         '追加のご要望を入力し、内容を確認してからコピーしてください。'
       ],
-      summaryTitle: '申請内容の準備ができました', summarySub: '主な内容を確認して、下のボタンからコピーしてください。',
+      summaryTitle: '申請内容の確認', summarySub: '入力内容を確認してフォームをコピーし、メッセージで送信してください。',
       summaryLabels: ['申請者', 'リギング', '見積項目', '予想見積'], empty: '未入力', unselected: '未選択', itemUnit: '件',
       prev: '前へ', next: '次へ', finish: '確認する', status: (n, total) => `${n} / ${total} ステップ`
     }
@@ -2420,7 +2474,7 @@ const CONFIG = {
   summaryPanel.setAttribute('role', 'tabpanel');
   summaryPanel.tabIndex = 0;
   summaryPanel.innerHTML = '<p class="wizard-panel-kicker"></p><div class="wizard-summary-head"><h2></h2><p></p><div class="wizard-summary-grid"></div></div>';
-  [cards[9], estimateBar, previewCard, ctaArea, footerNote].filter(Boolean).forEach(el => summaryPanel.appendChild(el));
+  [cards[9], estimateBar, previewCard, document.getElementById('copyStatus'), ctaArea, footerNote].filter(Boolean).forEach(el => summaryPanel.appendChild(el));
   track.appendChild(summaryPanel);
   panels.push(summaryPanel);
   const menuButtons = panels.map((panel, index) => {
